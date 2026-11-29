@@ -5,7 +5,7 @@ headline, summary, source or beat live (nothing is sent anywhere), filter by bea
 (`/stories/<id>`) to read its "why read it" note and mark it read or save it for later. Read and saved marks stay
 in this browser (`localStorage`, key `news-desk-v2`, unchanged). There is no live feed behind it.
 
-Live: https://news-aggregator.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://news-aggregator.bookchaowalit.com (Vercel project Git-linked to `main`, a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
