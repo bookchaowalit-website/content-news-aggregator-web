@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE } from "@/components/news-frame";
+import { socialCard } from "../../../lib/social-card";
 import { StoryView } from "@/components/story-view";
 import { SEED } from "@/lib/news";
 
@@ -25,8 +26,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: story.title,
     description: story.summary,
     alternates: { canonical: `/stories/${story.id}` },
-    openGraph: { type: "article", url: `${SITE}/stories/${story.id}`, title: story.title, description: story.summary, siteName: "News Desk" },
-    twitter: { card: "summary", title: story.title, description: story.summary },
+    openGraph: { type: "article", url: `${SITE}/stories/${story.id}`, title: story.title, description: story.summary, siteName: "News Desk", ...socialCard(SITE).openGraph },
+    twitter: { ...socialCard(SITE).twitter, title: story.title, description: story.summary },
   };
 }
 

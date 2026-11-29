@@ -3,11 +3,14 @@ import { Geist } from "next/font/google";
 import { ClientNav } from "@/components/client-nav";
 import { SITE } from "@/components/news-frame";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 const title = "News Desk — a sample reading queue";
 const description = "Five authored sample notes, not live news: search, filter by beat, and mark what to read or save in this browser.";
+
+const SOCIAL_CARD = socialCard(SITE);
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s — News Desk" },
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
   creator: "Bookchaowalit",
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: SITE, title, description, siteName: "News Desk" },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", url: SITE, title, description, siteName: "News Desk", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 
